@@ -31,9 +31,9 @@ import net.runelite.client.plugins.PluginDescriptor;
  */
 @Slf4j
 @PluginDescriptor(
-	name = "Ground Item Order",
-	description = "Hides ground item meshes below a value threshold, or declutters a pile down to its most valuable item",
-	tags = {"ground", "items", "value", "hide", "declutter"}
+	name = "Ground Focus Items",
+	description = "Jagex sends your client 3 item meshes per stack.",
+	tags = {"ground", "items", "value", "hide", "sort", "scale"}
 )
 public class GroundOrderPlugin extends Plugin
 {
@@ -227,8 +227,10 @@ public class GroundOrderPlugin extends Plugin
 		@Override
 		public void drawDynamic(Projection worldProjection, Scene scene, TileObject tileObject, Renderable r, Model m, int orient, int x, int y, int z)
 		{
-			if (tileObject instanceof ItemLayer && valueService.shouldHide((ItemLayer) tileObject, r))
+			if (tileObject instanceof ItemLayer)
 			{
+				ItemLayer layer = (ItemLayer) tileObject;
+				valueService.drawSlot(layer, r, m, (rr, mm) -> delegate.drawDynamic(worldProjection, scene, tileObject, rr, mm, orient, x, y, z));
 				return;
 			}
 			delegate.drawDynamic(worldProjection, scene, tileObject, r, m, orient, x, y, z);
@@ -237,8 +239,10 @@ public class GroundOrderPlugin extends Plugin
 		@Override
 		public void drawDynamic(int renderThreadId, Projection worldProjection, Scene scene, TileObject tileObject, Renderable r, Model m, int orient, int x, int y, int z)
 		{
-			if (tileObject instanceof ItemLayer && valueService.shouldHide((ItemLayer) tileObject, r))
+			if (tileObject instanceof ItemLayer)
 			{
+				ItemLayer layer = (ItemLayer) tileObject;
+				valueService.drawSlot(layer, r, m, (rr, mm) -> delegate.drawDynamic(renderThreadId, worldProjection, scene, tileObject, rr, mm, orient, x, y, z));
 				return;
 			}
 			delegate.drawDynamic(renderThreadId, worldProjection, scene, tileObject, r, m, orient, x, y, z);
