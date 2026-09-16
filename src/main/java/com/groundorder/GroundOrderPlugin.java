@@ -97,8 +97,8 @@ public class GroundOrderPlugin extends Plugin
 			{
 				client.setDrawCallbacks(original);
 			}
+			original = null;
 		});
-		original = null;
 	}
 
 	private final class ItemLayerInspectingDrawCallbacks implements DrawCallbacks
