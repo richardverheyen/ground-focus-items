@@ -322,7 +322,7 @@ class GroundItemValueService
 		TileItem tileItem = (TileItem) renderable;
 		int canonicalId = itemManager.canonicalize(tileItem.getId());
 
-		int unitPrice;
+		long unitPrice;
 		if (config.priceSource() == GroundOrderConfig.PriceSource.HIGH_ALCHEMY)
 		{
 			ItemComposition comp = client.getItemDefinition(canonicalId);
